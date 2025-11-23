@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>DSD PRO I Teil 1 Übungen</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --bg: #f5f6fb;
+      --card-bg: #ffffff;
+      --primary: #2563eb;
+      --primary-soft: #e0ecff;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-soft: #e5e7eb;
+      --success: #16a34a;
+      --error: #dc2626;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: radial-gradient(circle at top, #e0edff 0, #f5f6fb 45%, #fdfdfd 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    .app {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .home-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: none;
+      background: var(--card-bg);
+      box-shadow: var(--shadow-soft);
+      cursor: pointer;
+      font-size: 22px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease,
+        background 0.1s ease;
+    }
+
+    .home-btn:hover {
+      transform: translateY(-1px);
+      background: var(--primary-soft);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.12);
+    }
+
+    .home-btn:active {
+      transform: translateY(0);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .title-block {
+      flex: 1;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    h1 {
+      font-size: clamp(1.6rem, 2.4vw, 2rem);
+      font-weight: 700;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    h1 span.highlight {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    main {
+      margin-top: 8px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Home grid */
+
+    #home {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 20px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -40px -60px auto;
+      width: 120px;
+      height: 120px;
+      background: radial-gradient(circle at center, #dbeafe 0, transparent 65%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.16);
+    }
+
+    .card-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .card-topic {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    /* Exercise layout */
+
+    .exercise {
+      background: var(--card-bg);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 16px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .exercise-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      padding-bottom: 10px;
+    }
+
+    .exercise-header-main {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .exercise-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .exercise-sub {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .chip {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .wordlist {
+      padding: 10px 12px;
+      border-radius: var(--radius-lg);
+      background: #f3f4ff;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .wordlist strong {
+      display: inline-block;
+      margin-right: 4px;
+    }
+
+    .wordlist span.word {
+      display: inline-block;
+      margin-right: 8px;
+      margin-bottom: 4px;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #e0e7ff;
+    }
+
+    .task-text {
+      font-size: 0.95rem;
+      line-height: 1.55;
+    }
+
+    .task-text p {
+      margin-bottom: 8px;
+    }
+
+    .gap-select {
+      padding: 2px 6px;
+      border-radius: 999px;
+      border: 1px solid #cbd5e1;
+      background: #ffffff;
+      font-size: 0.88rem;
+      min-width: 72px;
+    }
+
+    .gap-select.correct {
+      border-color: var(--success);
+      background: #ecfdf3;
+    }
+
+    .gap-select.incorrect {
+      border-color: var(--error);
+      background: #fef2f2;
+    }
+
+    .betreff-block {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-soft);
+      font-size: 0.95rem;
+    }
+
+    .betreff-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      margin-top: 6px;
+    }
+
+    .betreff-options label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .betreff-options input[type="radio"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Controls */
+
+    .controls {
+      margin-top: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 20px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.45);
+    }
+
+    .btn-outline {
+      background: #ffffff;
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+    }
+
+    .btn-outline:hover {
+      background: #f3f4ff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .btn-ghost:hover {
+      background: #eef2ff;
+      color: var(--text-main);
+    }
+
+    .feedback {
+      font-size: 0.88rem;
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    .feedback span.ok {
+      color: var(--success);
+      font-weight: 600;
+    }
+
+    .feedback span.bad {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    .signature {
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    .signature p {
+      margin-bottom: 4px;
+    }
+
+    .signature-line {
+      margin-top: 6px;
+    }
+
+    .source {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    @media (max-width: 640px) {
+      header {
+        flex-direction: row-reverse;
+        align-items: flex-start;
+      }
+
+      .exercise {
+        padding: 14px 12px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <button class="home-btn" id="homeBtn" title="Startseite">
+        🏠
+      </button>
+      <div class="title-block">
+        <div class="subtitle">DSD PRO I</div>
+        <h1>
+          Teil&nbsp;1&nbsp;Übungen
+          <span class="highlight">Lesen • Lückentext • Betreffzeile</span>
+        </h1>
+      </div>
+    </header>
+
+    <main>
+      <!-- Home screen -->
+      <section id="home">
+        <div class="card" data-target="exercise-m1">
+          <div class="card-label">Teil 1 • Übung M1</div>
+          <div class="card-title">Online-Shop – Drucker</div>
+          <div class="card-topic">Lückentext &amp; passende Betreffzeile</div>
+        </div>
+
+        <div class="card" data-target="exercise-m2">
+          <div class="card-label">Teil 1 • Übung M2</div>
+          <div class="card-title">Industriewaschmaschine</div>
+          <div class="card-topic">Lückentext &amp; passende Betreffzeile</div>
+        </div>
+
+        <div class="card" data-target="exercise-m3">
+          <div class="card-label">Teil 1 • Übung M3</div>
+          <div class="card-title">Online-Konto bei der Bank</div>
+          <div class="card-topic">Lückentext &amp; passende Betreffzeile</div>
+        </div>
+      </section>
+
+      <!-- Exercise M1 -->
+      <section id="exercise-m1" class="exercise hidden" data-ex-id="m1">
+        <div class="exercise-header">
+          <div class="exercise-header-main">
+            <div class="exercise-title">M1 – Lückentext &amp; Betreffzeile</div>
+            <div class="exercise-sub">
+              Online-Shop – Druckerbeschwerde
+            </div>
+          </div>
+          <div class="chip">Teil 1</div>
+        </div>
+
+        <div class="wordlist">
+          <strong>Wortliste:</strong>
+          <span class="word">(Z) bestellt</span>
+          <span class="word">(A) kommt</span>
+          <span class="word">(B) folgende</span>
+          <span class="word">(C) mangelhafte</span>
+          <span class="word">(D) kauft</span>
+          <span class="word">(E) druckt</span>
+          <span class="word">(F) macht</span>
+          <span class="word">(G) fehlende</span>
+          <span class="word">(H) stört</span>
+        </div>
+
+        <div class="task-text">
+          <p><strong>Lesen:</strong> Setzen Sie aus der Wortliste (A–H) das richtige Wort in jede Lücke (1–4). Einige Wörter bleiben übrig.</p>
+
+          <p>Sehr geehrte Damen und Herren,</p>
+
+          <p>
+            am 22.11. habe ich über Ihren Online-Shop einen Drucker des Typs PRINTALL C1000
+            (0) <strong>Z</strong> bestellt, der am 26.11. geliefert wurde.
+          </p>
+
+          <p>
+            Leider funktioniert das Gerät nicht gut. Es gibt (1)
+            <select class="gap-select" name="gap1">
+              <option value="">–</option>
+              <option value="A">kommt</option>
+              <option value="B">folgende</option>
+              <option value="C">mangelhafte</option>
+              <option value="D">kauft</option>
+              <option value="E">druckt</option>
+              <option value="F">macht</option>
+              <option value="G">fehlende</option>
+              <option value="H">stört</option>
+            </select>
+            Probleme:
+          </p>
+
+          <p>
+            – Der Drucker zieht das Papier nicht immer ein. Bei einigen Blättern (2)
+            <select class="gap-select" name="gap2">
+              <option value="">–</option>
+              <option value="A">kommt</option>
+              <option value="B">folgende</option>
+              <option value="C">mangelhafte</option>
+              <option value="D">kauft</option>
+              <option value="E">druckt</option>
+              <option value="F">macht</option>
+              <option value="G">fehlende</option>
+              <option value="H">stört</option>
+            </select>
+            der Drucker korrekt, bei anderen nicht. Den Fehler gibt es bei verschiedenen Papiersorten.
+          </p>
+
+          <p>
+            – Die Tintenpatrone ist neu, aber beim Einschalten des Druckers (3)
+            <select class="gap-select" name="gap3">
+              <option value="">–</option>
+              <option value="A">kommt</option>
+              <option value="B">folgende</option>
+              <option value="C">mangelhafte</option>
+              <option value="D">kauft</option>
+              <option value="E">druckt</option>
+              <option value="F">macht</option>
+              <option value="G">fehlende</option>
+              <option value="H">stört</option>
+            </select>
+            die Fehlermeldung „Error“. Wenn man dann den Knopf „OK“ drückt, ist die Fehlermeldung weg. Sie (4)
+            <select class="gap-select" name="gap4">
+              <option value="">–</option>
+              <option value="A">kommt</option>
+              <option value="B">folgende</option>
+              <option value="C">mangelhafte</option>
+              <option value="D">kauft</option>
+              <option value="E">druckt</option>
+              <option value="F">macht</option>
+              <option value="G">fehlende</option>
+              <option value="H">stört</option>
+            </select>
+            aber wirklich sehr, weil man jedes Mal vier Sekunden lang den OK-Knopf drücken muss.
+          </p>
+
+          <p>
+            Ich möchte deshalb den Drucker zurückgeben und das Geld zurückbekommen.
+            Bitte schreiben Sie mir, wie ich ihn kostenlos an Sie zurücksenden kann.
+          </p>
+
+          <div class="signature">
+            <p>Mit freundlichen Grüßen</p>
+            <p class="signature-line">Tim Holzer</p>
+          </div>
+
+          <div class="betreff-block">
+            <strong>Aufgabe 5 – Betreffzeile</strong>
+            <p>Welche Betreffzeile passt am besten zum Text?</p>
+            <div class="betreff-options">
+              <label><input type="radio" name="betreff-m1" value="Reparatur" /> Reparatur</label>
+              <label><input type="radio" name="betreff-m1" value="Rechnung" /> Rechnung</label>
+              <label><input type="radio" name="betreff-m1" value="Reklamation" /> Reklamation</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="feedback" id="feedback-m1"></div>
+          <button class="btn btn-outline" data-action="reset">Zurücksetzen</button>
+          <button class="btn btn-ghost" data-action="show-solutions">Lösungen anzeigen</button>
+          <button class="btn btn-primary" data-action="check">
+            Antworten prüfen
+          </button>
+        </div>
+      </section>
+
+      <!-- Exercise M2 -->
+      <section id="exercise-m2" class="exercise hidden" data-ex-id="m2">
+        <div class="exercise-header">
+          <div class="exercise-header-main">
+            <div class="exercise-title">M2 – Lückentext &amp; Betreffzeile</div>
+            <div class="exercise-sub">Industriewaschmaschine DX 376</div>
+          </div>
+          <div class="chip">Teil 1</div>
+        </div>
+
+        <div class="wordlist">
+          <strong>Wortliste:</strong>
+          <span class="word">(Z) Messe</span>
+          <span class="word">(A) Aussage</span>
+          <span class="word">(B) warten</span>
+          <span class="word">(C) gelten</span>
+          <span class="word">(D) Bestätigung</span>
+          <span class="word">(E) hinweisen</span>
+          <span class="word">(F) Anlage</span>
+          <span class="word">(G) erläutern</span>
+          <span class="word">(H) Garantie</span>
+        </div>
+
+        <div class="task-text">
+          <p><strong>Lesen:</strong> Setzen Sie aus der Wortliste (A–H) das richtige Wort in jede Lücke (1–4). Einige Wörter bleiben übrig.</p>
+
+          <p>Sehr geehrte Frau Janic,</p>
+
+          <p>
+            vielen Dank für das angenehme Gespräch auf der (0) <strong>Z</strong> für Wäscherei und Textilreinigung.
+          </p>
+
+          <p>
+            Sie haben nach Informationen zu unserer Industriewaschmaschine DX 376 für Wäschereien gefragt.
+            Wie Sie es gewünscht hatten, nenne ich Ihnen in der (1)
+            <select class="gap-select" name="gap1">
+              <option value="">–</option>
+              <option value="A">Aussage</option>
+              <option value="B">warten</option>
+              <option value="C">gelten</option>
+              <option value="D">Bestätigung</option>
+              <option value="E">hinweisen</option>
+              <option value="F">Anlage</option>
+              <option value="G">erläutern</option>
+              <option value="H">Garantie</option>
+            </select>
+            den Einzelpreis und die Sonderpreise beim Kauf von fünf, zehn oder mehr Geräten.
+          </p>
+
+          <p>
+            Ich möchte Sie auch auf unsere günstigen Wartungsverträge (2)
+            <select class="gap-select" name="gap2">
+              <option value="">–</option>
+              <option value="A">Aussage</option>
+              <option value="B">warten</option>
+              <option value="C">gelten</option>
+              <option value="D">Bestätigung</option>
+              <option value="E">hinweisen</option>
+              <option value="F">Anlage</option>
+              <option value="G">erläutern</option>
+              <option value="H">Garantie</option>
+            </select>
+            . Wenn Sie einen Wartungsvertrag abschließen, bekommen Sie zusätzlich zu unserem Service zehn Prozent Rabatt auf die Ersatzteile.
+          </p>
+
+          <p>
+            Die Preise in der Preisliste (3)
+            <select class="gap-select" name="gap3">
+              <option value="">–</option>
+              <option value="A">Aussage</option>
+              <option value="B">warten</option>
+              <option value="C">gelten</option>
+              <option value="D">Bestätigung</option>
+              <option value="E">hinweisen</option>
+              <option value="F">Anlage</option>
+              <option value="G">erläutern</option>
+              <option value="H">Garantie</option>
+            </select>
+            bis zum 31. Dezember dieses Jahres. Wir geben zwei Jahre (4)
+            <select class="gap-select" name="gap4">
+              <option value="">–</option>
+              <option value="A">Aussage</option>
+              <option value="B">warten</option>
+              <option value="C">gelten</option>
+              <option value="D">Bestätigung</option>
+              <option value="E">hinweisen</option>
+              <option value="F">Anlage</option>
+              <option value="G">erläutern</option>
+              <option value="H">Garantie</option>
+            </select>
+            auf die Geräte.
+          </p>
+
+          <p>
+            Ich hoffe, dass die Preise für Sie passen. Weitere Fragen beantworte ich Ihnen gerne am Telefon.
+          </p>
+
+          <div class="signature">
+            <p>Mit freundlichen Grüßen</p>
+            <p class="signature-line">Markus Motz</p>
+            <p>KORBAI GmbH</p>
+            <p class="source">(Quelle: frei)</p>
+          </div>
+
+          <div class="betreff-block">
+            <strong>Aufgabe 5 – Betreffzeile</strong>
+            <p>Welche Betreffzeile passt am besten zum Text?</p>
+            <div class="betreff-options">
+              <label><input type="radio" name="betreff-m2" value="Auftrag" /> Auftrag</label>
+              <label><input type="radio" name="betreff-m2" value="Angebot" /> Angebot</label>
+              <label><input type="radio" name="betreff-m2" value="Anfrage" /> Anfrage</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="feedback" id="feedback-m2"></div>
+          <button class="btn btn-outline" data-action="reset">Zurücksetzen</button>
+          <button class="btn btn-ghost" data-action="show-solutions">Lösungen anzeigen</button>
+          <button class="btn btn-primary" data-action="check">
+            Antworten prüfen
+          </button>
+        </div>
+      </section>
+
+      <!-- Exercise M3 -->
+      <section id="exercise-m3" class="exercise hidden" data-ex-id="m3">
+        <div class="exercise-header">
+          <div class="exercise-header-main">
+            <div class="exercise-title">M3 – Lückentext &amp; Betreffzeile</div>
+            <div class="exercise-sub">Online-Konto bei der Bank</div>
+          </div>
+          <div class="chip">Teil 1</div>
+        </div>
+
+        <div class="wordlist">
+          <strong>Wortliste:</strong>
+          <span class="word">(Z) eröffnen</span>
+          <span class="word">(A) sprechen</span>
+          <span class="word">(B) warten</span>
+          <span class="word">(C) bringen</span>
+          <span class="word">(D) machen</span>
+          <span class="word">(E) brauchen</span>
+          <span class="word">(F) stehen</span>
+          <span class="word">(G) unterschreiben</span>
+          <span class="word">(H) suchen</span>
+        </div>
+
+        <div class="task-text">
+          <p><strong>Lesen:</strong> Setzen Sie aus der Wortliste (A–H) das richtige Wort in jede Lücke (1–4). Einige Wörter bleiben übrig.</p>
+
+          <p>Sehr geehrter Herr Hemidi,</p>
+
+          <p>
+            vielen Dank, dass Sie bei unserer Bank ein Online-Konto (0) <strong>Z</strong> möchten.
+            Damit wir Ihren Antrag schnell bearbeiten können, (1)
+            <select class="gap-select" name="gap1">
+              <option value="">–</option>
+              <option value="A">sprechen</option>
+              <option value="B">warten</option>
+              <option value="C">bringen</option>
+              <option value="D">machen</option>
+              <option value="E">brauchen</option>
+              <option value="F">stehen</option>
+              <option value="G">unterschreiben</option>
+              <option value="H">suchen</option>
+            </select>
+            wir noch einige Informationen von Ihnen.
+          </p>
+
+          <p>
+            Mit dieser E-Mail schicken wir Ihnen ein Formular. Bitte füllen Sie das Formular aus und (2)
+            <select class="gap-select" name="gap2">
+              <option value="">–</option>
+              <option value="A">sprechen</option>
+              <option value="B">warten</option>
+              <option value="C">bringen</option>
+              <option value="D">machen</option>
+              <option value="E">brauchen</option>
+              <option value="F">stehen</option>
+              <option value="G">unterschreiben</option>
+              <option value="H">suchen</option>
+            </select>
+            Sie es in unsere Filiale mit. Bitte vergessen Sie nicht Ihren gültigen Pass oder Personalausweis.
+          </p>
+
+          <p>
+            Bitte beachten Sie: Sie dürfen das Formular nicht schon zu Hause, sondern erst bei uns in der Filiale (3)
+            <select class="gap-select" name="gap3">
+              <option value="">–</option>
+              <option value="A">sprechen</option>
+              <option value="B">warten</option>
+              <option value="C">bringen</option>
+              <option value="D">machen</option>
+              <option value="E">brauchen</option>
+              <option value="F">stehen</option>
+              <option value="G">unterschreiben</option>
+              <option value="H">suchen</option>
+            </select>
+            !
+          </p>
+
+          <p>
+            Wenn Sie dafür vorher einen Termin vereinbaren, müssen Sie nicht lange (4)
+            <select class="gap-select" name="gap4">
+              <option value="">–</option>
+              <option value="A">sprechen</option>
+              <option value="B">warten</option>
+              <option value="C">bringen</option>
+              <option value="D">machen</option>
+              <option value="E">brauchen</option>
+              <option value="F">stehen</option>
+              <option value="G">unterschreiben</option>
+              <option value="H">suchen</option>
+            </select>
+            .
+          </p>
+
+          <div class="signature">
+            <p>Mit freundlichen Grüßen</p>
+            <p class="signature-line">Ihre XZ Bank</p>
+            <p class="source">(Quelle: frei)</p>
+          </div>
+
+          <div class="betreff-block">
+            <strong>Aufgabe 5 – Betreffzeile</strong>
+            <p>Welche Betreffzeile passt am besten zum Text?</p>
+            <div class="betreff-options">
+              <label><input type="radio" name="betreff-m3" value="Ihr Ausweis ist fertig" /> Ihr Ausweis ist fertig</label>
+              <label><input type="radio" name="betreff-m3" value="Ihr neues Konto" /> Ihr neues Konto</label>
+              <label><input type="radio" name="betreff-m3" value="Ihr Termin fällt aus" /> Ihr Termin fällt aus</label>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <div class="feedback" id="feedback-m3"></div>
+          <button class="btn btn-outline" data-action="reset">Zurücksetzen</button>
+          <button class="btn btn-ghost" data-action="show-solutions">Lösungen anzeigen</button>
+          <button class="btn btn-primary" data-action="check">
+            Antworten prüfen
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const sections = {
+      home: document.getElementById("home"),
+      m1: document.getElementById("exercise-m1"),
+      m2: document.getElementById("exercise-m2"),
+      m3: document.getElementById("exercise-m3"),
+    };
+
+    const homeBtn = document.getElementById("homeBtn");
+
+    function showHome() {
+      sections.home.classList.remove("hidden");
+      sections.m1.classList.add("hidden");
+      sections.m2.classList.add("hidden");
+      sections.m3.classList.add("hidden");
+    }
+
+    function showExercise(id) {
+      sections.home.classList.add("hidden");
+      sections.m1.classList.add("hidden");
+      sections.m2.classList.add("hidden");
+      sections.m3.classList.add("hidden");
+      const el = sections[id];
+      if (el) el.classList.remove("hidden");
+    }
+
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("click", () => {
+        const target = card.getAttribute("data-target");
+        if (!target) return;
+        if (target === "exercise-m1") showExercise("m1");
+        if (target === "exercise-m2") showExercise("m2");
+        if (target === "exercise-m3") showExercise("m3");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    });
+
+    homeBtn.addEventListener("click", () => {
+      showHome();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    const solutions = {
+      m1: {
+        gaps: { gap1: "B", gap2: "E", gap3: "A", gap4: "H" },
+        betreff: "Reklamation",
+        feedbackId: "feedback-m1",
+        radioName: "betreff-m1",
+      },
+      m2: {
+        gaps: { gap1: "F", gap2: "E", gap3: "C", gap4: "H" },
+        betreff: "Angebot",
+        feedbackId: "feedback-m2",
+        radioName: "betreff-m2",
+      },
+      m3: {
+        gaps: { gap1: "E", gap2: "C", gap3: "G", gap4: "B" },
+        betreff: "Ihr neues Konto",
+        feedbackId: "feedback-m3",
+        radioName: "betreff-m3",
+      },
+    };
+
+    function handleCheck(sectionEl) {
+      const exId = sectionEl.getAttribute("data-ex-id");
+      const sol = solutions[exId];
+      if (!sol) return;
+
+      let correct = 0;
+      let total = 0;
+
+      // gaps
+      sectionEl.querySelectorAll(".gap-select").forEach((sel) => {
+        const name = sel.getAttribute("name");
+        const expected = sol.gaps[name];
+        if (!expected) return;
+        total++;
+        sel.classList.remove("correct", "incorrect");
+        if (sel.value === expected) {
+          correct++;
+          sel.classList.add("correct");
+        } else if (sel.value !== "") {
+          sel.classList.add("incorrect");
+        }
+      });
+
+      // betreff
+      total++;
+      const radios = Array.from(
+        document.querySelectorAll(`input[name="${sol.radioName}"]`)
+      );
+      const chosen = radios.find((r) => r.checked);
+      const feedback = document.getElementById(sol.feedbackId);
+      let betreffCorrect = false;
+      if (chosen && chosen.value === sol.betreff) {
+        betreffCorrect = true;
+        correct++;
+      }
+
+      const msgParts = [];
+      msgParts.push(
+        `<span class="${correct === total ? "ok" : "bad"}">${correct} / ${total}</span> richtig`
+      );
+      if (chosen && !betreffCorrect) {
+        msgParts.push("• Betreffzeile überprüfen");
+      }
+      feedback.innerHTML = msgParts.join(" ");
+    }
+
+    function handleReset(sectionEl) {
+      const exId = sectionEl.getAttribute("data-ex-id");
+      const sol = solutions[exId];
+      if (!sol) return;
+
+      sectionEl.querySelectorAll(".gap-select").forEach((sel) => {
+        sel.value = "";
+        sel.classList.remove("correct", "incorrect");
+      });
+
+      document.getElementById(sol.feedbackId).textContent = "";
+
+      const radios = document.querySelectorAll(
+        `input[name="${sol.radioName}"]`
+      );
+      radios.forEach((r) => (r.checked = false));
+    }
+
+    function handleShowSolutions(sectionEl) {
+      const exId = sectionEl.getAttribute("data-ex-id");
+      const sol = solutions[exId];
+      if (!sol) return;
+
+      sectionEl.querySelectorAll(".gap-select").forEach((sel) => {
+        const name = sel.getAttribute("name");
+        const expected = sol.gaps[name];
+        if (!expected) return;
+        sel.value = expected;
+        sel.classList.remove("incorrect");
+        sel.classList.add("correct");
+      });
+
+      const radios = document.querySelectorAll(
+        `input[name="${sol.radioName}"]`
+      );
+      radios.forEach((r) => {
+        r.checked = r.value === sol.betreff;
+      });
+
+      const feedback = document.getElementById(sol.feedbackId);
+      feedback.innerHTML = `<span class="ok">Alle Lösungen sind eingeblendet.</span>`;
+    }
+
+    document.querySelectorAll(".exercise").forEach((sectionEl) => {
+      sectionEl.addEventListener("click", (e) => {
+        const btn = e.target.closest("button[data-action]");
+        if (!btn) return;
+        const action = btn.getAttribute("data-action");
+        if (action === "check") {
+          handleCheck(sectionEl);
+        } else if (action === "reset") {
+          handleReset(sectionEl);
+        } else if (action === "show-solutions") {
+          handleShowSolutions(sectionEl);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
